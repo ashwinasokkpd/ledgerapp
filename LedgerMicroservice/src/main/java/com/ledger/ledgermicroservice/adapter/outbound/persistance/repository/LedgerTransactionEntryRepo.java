@@ -4,12 +4,14 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import com.ledger.ledgermicroservice.adapter.outbound.persistance.entity.LedgerTransactionEntryPersistenceModel;
-import com.ledger.ledgermicroservice.domain.model.AccountDeltaRecord;
+import com.ledger.ledgermicroservice.domain.model.dto.AccountDeltaRecord;
+import com.ledger.ledgermicroservice.domain.model.dto.LedgerTransactionEntryWithTransactionDescriptionRecord;
 
 public interface LedgerTransactionEntryRepo extends JpaRepository<LedgerTransactionEntryPersistenceModel, UUID> {
 	List<LedgerTransactionEntryPersistenceModel> findByAccountIdAndCreatedAtGreaterThanEqualAndCreatedAtLessThanEqualOrderByCreatedAtDesc(
@@ -31,4 +33,8 @@ public interface LedgerTransactionEntryRepo extends JpaRepository<LedgerTransact
 			+ "ON  e.account_id=va.account_id AND (va.created_at IS NULL OR e.created_at >va.created_at)   GROUP BY va.account_id ", nativeQuery = true)
 	List<AccountDeltaRecord> getAccountDeltaFor(@Param("createdAts") LocalDateTime[] createdAts,
 			@Param("accountIds") UUID[] accountIds);
+
+	@Query("SELECT new com.ledger.ledgermicroservice.domain.model.dto.LedgerTransactionEntryWithTransactionDescriptionRecord(le.id,le.direction,le.amount,tr.description,le.createdAt,tr.id) FROM LedgerTransactionEntryPersistenceModel le LEFT JOIN le.transaction as tr WHERE le.accountId=:accountId ORDER BY le.createdAt DESC ")
+	List<LedgerTransactionEntryWithTransactionDescriptionRecord> getWithTransactionDescription(
+			@Param("accountId") UUID accountId, Pageable pageable);
 }

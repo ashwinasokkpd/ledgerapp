@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ledger.ledgermicroservice.application.ports.inbound.CreateTransactionUseCase;
-import com.ledger.ledgermicroservice.domain.model.LedgerTransactionRecord;
+import com.ledger.ledgermicroservice.domain.model.dto.LedgerTransactionRecord;
 
 import lombok.AllArgsConstructor;
 

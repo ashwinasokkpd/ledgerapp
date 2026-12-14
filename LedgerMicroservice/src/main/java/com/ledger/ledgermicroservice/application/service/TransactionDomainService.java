@@ -13,13 +13,13 @@ import com.ledger.ledgermicroservice.application.ports.outbound.LedgerTransactio
 import com.ledger.ledgermicroservice.application.ports.outbound.TransactionalPort;
 import com.ledger.ledgermicroservice.domain.model.Account;
 import com.ledger.ledgermicroservice.domain.model.Account.NormalType;
-import com.ledger.ledgermicroservice.domain.model.AccountDeltaRecord;
 import com.ledger.ledgermicroservice.domain.model.LedgerDirection;
 import com.ledger.ledgermicroservice.domain.model.LedgerTransaction;
 import com.ledger.ledgermicroservice.domain.model.LedgerTransaction.TransactionBuilder;
+import com.ledger.ledgermicroservice.domain.model.dto.AccountDeltaRecord;
+import com.ledger.ledgermicroservice.domain.model.dto.LedgerTransactionEntryRecord;
+import com.ledger.ledgermicroservice.domain.model.dto.LedgerTransactionRecord;
 import com.ledger.ledgermicroservice.domain.model.LedgerTransactionEntry;
-import com.ledger.ledgermicroservice.domain.model.LedgerTransactionEntryRecord;
-import com.ledger.ledgermicroservice.domain.model.LedgerTransactionRecord;
 
 import lombok.AllArgsConstructor;
 

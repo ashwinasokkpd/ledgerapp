@@ -16,10 +16,10 @@ import com.ledger.ledgermicroservice.application.ports.inbound.FindAccountByOwne
 import com.ledger.ledgermicroservice.application.ports.outbound.UserIdPort;
 import com.ledger.ledgermicroservice.domain.model.Account;
 import com.ledger.ledgermicroservice.domain.model.Account.NormalType;
-import com.ledger.ledgermicroservice.domain.model.LedgerTransactionEntryRecord;
-import com.ledger.ledgermicroservice.domain.model.LedgerTransactionRecord;
-import com.ledger.ledgermicroservice.domain.model.SelfTransferRecord;
 import com.ledger.ledgermicroservice.domain.model.TransferRecord;
+import com.ledger.ledgermicroservice.domain.model.dto.LedgerTransactionEntryRecord;
+import com.ledger.ledgermicroservice.domain.model.dto.LedgerTransactionRecord;
+import com.ledger.ledgermicroservice.domain.model.dto.SelfTransferRecord;
 
 import lombok.AllArgsConstructor;
 
@@ -145,7 +145,7 @@ public class TransferDomainService implements CreateTransferUseCase, CreateSelfT
 				amount);
 		liabilityRec = new LedgerTransactionEntryRecord(own.getId(), liabilityAccount.getDecreaseDirection(), amount);
 
-		LedgerTransactionRecord traRec = new LedgerTransactionRecord(List.of(assetRec, liabilityRec), "Deposit");
+		LedgerTransactionRecord traRec = new LedgerTransactionRecord(List.of(assetRec, liabilityRec), "Withdraw");
 		createTransactionUseCase.createTransactionUseCase(traRec);
 
 	}

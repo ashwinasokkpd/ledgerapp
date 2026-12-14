@@ -5,13 +5,17 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 
 import com.ledger.ledgermicroservice.adapter.outbound.persistance.entity.LedgerTransactionEntryPersistenceModel;
 import com.ledger.ledgermicroservice.adapter.outbound.persistance.repository.LedgerTransactionEntryRepo;
 import com.ledger.ledgermicroservice.application.ports.outbound.LedgerTransactionEntryPersistancePort;
-import com.ledger.ledgermicroservice.domain.model.AccountDeltaRecord;
 import com.ledger.ledgermicroservice.domain.model.LedgerTransactionEntry;
+import com.ledger.ledgermicroservice.domain.model.dto.AccountDeltaRecord;
+import com.ledger.ledgermicroservice.domain.model.dto.LedgerTransactionEntryWithTransactionDescriptionRecord;
 
 @Component
 public class LedgerTransactionEntryPersistanceAdapter implements LedgerTransactionEntryPersistancePort {
@@ -41,6 +45,13 @@ public class LedgerTransactionEntryPersistanceAdapter implements LedgerTransacti
 
 	public List<AccountDeltaRecord> getAccountDeltaFor(List<LocalDateTime> createdAts, List<UUID> accountIds) {
 		return repo.getAccountDeltaFor(createdAts.toArray(new LocalDateTime[0]), accountIds.toArray(new UUID[0]));
+	}
+
+	@Override
+	public List<LedgerTransactionEntryWithTransactionDescriptionRecord> getLedgerTransactionEntriesWithTransactionDescription(
+			UUID accountId, int pgno, int limit) {
+		Pageable pageable = PageRequest.of(pgno, limit, Sort.by("createdAt").descending());
+		return repo.getWithTransactionDescription(accountId, pageable);
 	}
 
 }

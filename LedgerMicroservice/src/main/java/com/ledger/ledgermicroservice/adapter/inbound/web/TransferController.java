@@ -16,10 +16,10 @@ import com.ledger.ledgermicroservice.application.ports.inbound.CreateSelfTransfe
 import com.ledger.ledgermicroservice.application.ports.inbound.CreateSelfWithdrawUseCase;
 import com.ledger.ledgermicroservice.application.ports.inbound.CreateTransferUseCase;
 import com.ledger.ledgermicroservice.application.ports.inbound.CreateWithdrawUseCase;
-import com.ledger.ledgermicroservice.domain.model.AmountRecord;
-import com.ledger.ledgermicroservice.domain.model.DepositWithdrawRecord;
-import com.ledger.ledgermicroservice.domain.model.SelfTransferRecord;
 import com.ledger.ledgermicroservice.domain.model.TransferRecord;
+import com.ledger.ledgermicroservice.domain.model.dto.AmountRecord;
+import com.ledger.ledgermicroservice.domain.model.dto.DepositWithdrawRecord;
+import com.ledger.ledgermicroservice.domain.model.dto.SelfTransferRecord;
 
 @RestController
 @RequestMapping("transfer")

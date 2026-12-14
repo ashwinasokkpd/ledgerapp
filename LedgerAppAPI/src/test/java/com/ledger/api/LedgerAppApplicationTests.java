@@ -1,4 +1,4 @@
-package com.ledger.LedgerApp;
+package com.ledger.api;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

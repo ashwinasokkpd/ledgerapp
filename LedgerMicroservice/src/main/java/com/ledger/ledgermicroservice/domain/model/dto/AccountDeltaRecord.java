@@ -1,4 +1,4 @@
-package com.ledger.ledgermicroservice.domain.model;
+package com.ledger.ledgermicroservice.domain.model.dto;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

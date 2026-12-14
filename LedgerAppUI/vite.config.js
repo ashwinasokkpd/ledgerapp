@@ -9,7 +9,7 @@ export default defineConfig({
     alias: {
       "@": path.resolve(import.meta.dirname, "./src"),
     },
-  },     server: {
+  }, server: {
     proxy: {
       '/api': {
         target: 'http://localhost:8100',

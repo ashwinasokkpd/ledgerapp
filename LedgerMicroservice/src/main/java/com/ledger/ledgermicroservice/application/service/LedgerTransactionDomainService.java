@@ -10,9 +10,9 @@ import com.ledger.ledgermicroservice.application.ports.inbound.GetLedgerTransact
 import com.ledger.ledgermicroservice.application.ports.outbound.LedgerTransactionPersistancePort;
 import com.ledger.ledgermicroservice.domain.model.LedgerTransaction;
 import com.ledger.ledgermicroservice.domain.model.LedgerTransaction.TransactionBuilder;
+import com.ledger.ledgermicroservice.domain.model.dto.LedgerTransactionEntryRecord;
+import com.ledger.ledgermicroservice.domain.model.dto.LedgerTransactionRecord;
 import com.ledger.ledgermicroservice.domain.model.LedgerTransactionEntry;
-import com.ledger.ledgermicroservice.domain.model.LedgerTransactionEntryRecord;
-import com.ledger.ledgermicroservice.domain.model.LedgerTransactionRecord;
 
 public class LedgerTransactionDomainService
 		implements CreateLedgerTransactionUseCase, GetAllLedgerTransactionsUseCase, GetLedgerTransactionWithUUID {

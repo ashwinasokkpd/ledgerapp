@@ -47,6 +47,9 @@ export default function Header() {
             <NavLink to="/customer/self-withdraw" end className={linkStyles}>
               Withdraw
             </NavLink>
+            <NavLink to="/customer/transactions" end className={linkStyles}>
+              Transactions
+            </NavLink>
           </nav>
         </div>
 

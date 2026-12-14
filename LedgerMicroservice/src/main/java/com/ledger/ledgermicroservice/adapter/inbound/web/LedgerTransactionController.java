@@ -16,11 +16,12 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.ledger.ledgermicroservice.application.ports.inbound.CreateLedgerTransactionUseCase;
 import com.ledger.ledgermicroservice.application.ports.inbound.GetAllLedgerTransactionEntriesForAccountFromTo;
+import com.ledger.ledgermicroservice.application.ports.inbound.GetAllLedgerTransactionEntriesForAccountUsingOwnerId;
 import com.ledger.ledgermicroservice.application.ports.inbound.GetAllLedgerTransactionsUseCase;
 import com.ledger.ledgermicroservice.application.ports.inbound.GetLedgerTransactionWithUUID;
 import com.ledger.ledgermicroservice.domain.model.LedgerTransaction;
 import com.ledger.ledgermicroservice.domain.model.LedgerTransactionEntry;
-import com.ledger.ledgermicroservice.domain.model.LedgerTransactionRecord;
+import com.ledger.ledgermicroservice.domain.model.dto.LedgerTransactionRecord;
 
 @RestController
 @RequestMapping("ledger-transaction")
@@ -29,15 +30,18 @@ public class LedgerTransactionController {
 	private final GetAllLedgerTransactionsUseCase getAllLedgerTransactionsUseCase;
 	private final GetLedgerTransactionWithUUID getLedgerTransactionWithUUID;
 	private final GetAllLedgerTransactionEntriesForAccountFromTo getAllLedgerTransactionEntriesForAccountFromTo;
+	private final GetAllLedgerTransactionEntriesForAccountUsingOwnerId getAllLedgerTransactionEntriesForAccountUsingOwnerId;
 
 	LedgerTransactionController(CreateLedgerTransactionUseCase createTransactionUseCase,
 			GetAllLedgerTransactionsUseCase getAllLedgerTransactionsUseCase,
 			GetLedgerTransactionWithUUID getLedgerTransactionWithUUID,
-			GetAllLedgerTransactionEntriesForAccountFromTo getAllLedgerTransactionEntriesForAccountFromTo) {
+			GetAllLedgerTransactionEntriesForAccountFromTo getAllLedgerTransactionEntriesForAccountFromTo,
+			GetAllLedgerTransactionEntriesForAccountUsingOwnerId getAllLedgerTransactionEntriesForAccountUsingOwnerId) {
 		this.createLedgerTransactionUseCase = createTransactionUseCase;
 		this.getAllLedgerTransactionsUseCase = getAllLedgerTransactionsUseCase;
 		this.getLedgerTransactionWithUUID = getLedgerTransactionWithUUID;
 		this.getAllLedgerTransactionEntriesForAccountFromTo = getAllLedgerTransactionEntriesForAccountFromTo;
+		this.getAllLedgerTransactionEntriesForAccountUsingOwnerId = getAllLedgerTransactionEntriesForAccountUsingOwnerId;
 	}
 
 	@PostMapping()
@@ -65,7 +69,7 @@ public class LedgerTransactionController {
 
 	}
 
-	@GetMapping("account/{uuid}")
+	@GetMapping("account/from-to/{uuid}")
 	ResponseEntity<List<LedgerTransactionEntry>> getAllTrasactionEntriesFromTo(@PathVariable UUID accountId,
 			@RequestParam LocalDateTime from, @RequestParam LocalDateTime to) throws Exception {
 		try {

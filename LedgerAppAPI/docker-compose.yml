@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:18
+    container_name: internal-db
+    restart: unless-stopped
+    env_file:
+        - .env
+    environment:
+      POSTGRES_USER: dev_user
+      POSTGRES_PASSWORD: dev
+      POSTGRES_DB: dev_db
+    ports:
+      - '5431:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./login_user_roles.sql:/docker-entrypoint-initdb.d/login_user_roles.sql
+      - ./login_users.sql:/docker-entrypoint-initdb.d/login_users.sql
+      - ./login_users_login_user_roles.sql:/docker-entrypoint-initdb.d/login_users_login_user_roles.sql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U dev_user -d dev_db
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  app:
+    image: api-gateway
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      DATASOURCE_URL: jdbc:postgresql://db:5432/dev_db
+      fillwithdummyusers: 'true'
+      LEDGER_MICROSERVICE_URL_WITH_PORT: $LEDGER_MICROSERVICE_URL_WITH_PORT
+    ports:
+      - '8100:8100'
+volumes:
+  pgdata:

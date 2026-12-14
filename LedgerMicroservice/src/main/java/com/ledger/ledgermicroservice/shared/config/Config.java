@@ -9,7 +9,6 @@ import com.ledger.ledgermicroservice.application.ports.inbound.CreateTransaction
 import com.ledger.ledgermicroservice.application.ports.inbound.CreateTransferUseCase;
 import com.ledger.ledgermicroservice.application.ports.inbound.FindAccountByIdUseCase;
 import com.ledger.ledgermicroservice.application.ports.inbound.FindAccountByOwnerIdUseCase;
-import com.ledger.ledgermicroservice.application.ports.inbound.GetAllLedgerTransactionEntriesForAccountFromTo;
 import com.ledger.ledgermicroservice.application.ports.outbound.AccountPersistancePort;
 import com.ledger.ledgermicroservice.application.ports.outbound.LedgerTransactionEntryPersistancePort;
 import com.ledger.ledgermicroservice.application.ports.outbound.LedgerTransactionPersistancePort;
@@ -23,10 +22,6 @@ import com.ledger.ledgermicroservice.application.service.TransferDomainService;
 
 @Configuration
 public class Config {
-	@Bean
-	CreateAccountUseCase getCreateAccountUseCase(AccountPersistancePort port) {
-		return new AccountDomainService(port);
-	}
 
 	@Bean
 	CreateLedgerTransactionUseCase getCreateLedgerTransactionUseCase(LedgerTransactionPersistancePort port) {
@@ -34,9 +29,15 @@ public class Config {
 	}
 
 	@Bean
-	GetAllLedgerTransactionEntriesForAccountFromTo getGetAllTransactionEntriesForAccountFromTo(
-			LedgerTransactionEntryPersistancePort port) {
-		return new LedgerTransactionEntryDomainService(port);
+	LedgerTransactionEntryDomainService getLedgerTransactionEntryDomainService(
+			LedgerTransactionEntryPersistancePort port, FindAccountByOwnerIdUseCase findAccountByOwnerIdUseCase,
+			UserIdPort userIdPort) {
+		return new LedgerTransactionEntryDomainService(port, findAccountByOwnerIdUseCase, userIdPort);
+	}
+
+	@Bean
+	CreateAccountUseCase getCreateAccountUseCase(AccountPersistancePort port) {
+		return new AccountDomainService(port);
 	}
 
 	@Bean

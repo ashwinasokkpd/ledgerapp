@@ -13,22 +13,26 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ledger.ledgermicroservice.application.ports.inbound.GetAllLedgerTransactionEntriesForAccountFromTo;
+import com.ledger.ledgermicroservice.application.ports.inbound.GetAllLedgerTransactionEntriesForAccountUsingOwnerId;
 import com.ledger.ledgermicroservice.domain.model.LedgerTransactionEntry;
 
 @RestController
 @RequestMapping("transaction-entry")
 public class LedgerTransactionEntryController {
-	private final GetAllLedgerTransactionEntriesForAccountFromTo getAllTransactionEntriesForAccountFromTo;
+	private final GetAllLedgerTransactionEntriesForAccountFromTo getAllLedgerTransactionEntriesForAccountFromTo;
 
-	LedgerTransactionEntryController(GetAllLedgerTransactionEntriesForAccountFromTo getAllTransactionEntriesForAccountFromTo) {
-		this.getAllTransactionEntriesForAccountFromTo = getAllTransactionEntriesForAccountFromTo;
+	LedgerTransactionEntryController(
+			GetAllLedgerTransactionEntriesForAccountFromTo getAllTransactionEntriesForAccountFromTo,
+			GetAllLedgerTransactionEntriesForAccountUsingOwnerId getAllLedgerTransactionEntriesForAccount) {
+		this.getAllLedgerTransactionEntriesForAccountFromTo = getAllTransactionEntriesForAccountFromTo;
 	}
 
-	@GetMapping("account/{uuid}")
-	ResponseEntity<List<LedgerTransactionEntry>> getAllTrasactionEntriesFromTo(@PathVariable(name = "uuid") UUID accountId,
-			@RequestParam LocalDateTime from, @RequestParam LocalDateTime to) throws Exception {
+	@GetMapping("account/from-to/{uuid}")
+	ResponseEntity<List<LedgerTransactionEntry>> getAllTrasactionEntriesFromTo(
+			@PathVariable(name = "uuid") UUID accountId, @RequestParam LocalDateTime from,
+			@RequestParam LocalDateTime to) throws Exception {
 		try {
-			return new ResponseEntity<>(getAllTransactionEntriesForAccountFromTo
+			return new ResponseEntity<>(getAllLedgerTransactionEntriesForAccountFromTo
 					.getAllTransactionEntriesForAccountFromTo(accountId, from, to), HttpStatus.OK);
 		} catch (Exception ex) {
 			return ResponseEntity.badRequest().body(null);
